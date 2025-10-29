@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./src/tabzy.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .tabzy--active a {
+            color: red;
+            font-weight: 600;
+        }
+
+        .demo1 {
+            background: #8ee2ce;
+        }
+
+        .tabs {
+            display: flex;
+            list-style: none;
+        }
+
+        .tabs a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #ccc;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .tabs .tabzy--active a {
+            background: #e6bebe;
+            border-color: red;
+        }
+
+        .demo1 .panels {
+            padding: 20px;
+            background: #f3cccc;
+        }
+
+        .demo2 {
+            display: flex;
+            margin-top: 100px;
+        }
+
+        .demo2 .panels{
+            padding-left: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- container -->
+    <div class="demo1">
+        <ul id="tabs" class="tabs">
+            <!-- Tabs -->
+            <li>
+                <a href="#tab1">Tab 1</a>
+            </li>
+            <li>
+                <a href="#tab2">Tab 2</a>
+            </li>
+            <li>
+                <a href="#tab3">Tab 3</a>
+            </li>
+        </ul>
+        <!-- Panels -->
+        <div class="panels">
+            <div id="tab1">
+                Tab content
+            </div>
+
+            <div id="tab2">
+                Tab2 content
+            </div>
+
+            <div id="tab3">
+                Tab3 content
+            </div>
+        </div>
+    </div>
+
+    <div class="demo2">
+        <ul id="tabs2" class="tabs2">
+            <!-- Tabs -->
+            <li>
+                <a href="#tabA">Tab 1</a>
+            </li>
+            <li>
+                <a href="#tabB">Tab 2</a>
+            </li>
+            <li>
+                <a href="#tabC">Tab 3</a>
+            </li>
+        </ul>
+        <!-- Panels -->
+        <div class="panels">
+            <div id="tabA">
+                Tab content
+            </div>
+
+            <div id="tabB">
+                Tab2 content
+            </div>
+
+            <div id="tabC">
+                Tab3 content
+            </div>
+        </div>
+    </div>
+    <script src="./src/tabzy.js"></script>
+    <script>
+        const tabs = new Tabzy('#tabs', {
+            remember: true,
+            onChange: (data) => {
+                console.log(data);
+            }
+        });
+
+        const tabs2 = new Tabzy('#tabs2', {
+            remember: true,
+        });
+    </script>
+</body>
+
+</html>
